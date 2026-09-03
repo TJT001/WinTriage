@@ -35,6 +35,7 @@ Windows 平台应急响应信息采集工具，面向安全事件发生后的**�
 | 系统补丁 | `wmic qfe get` |
 | 硬件信息 | `wmic cpu / memorychip / diskdrive / nic` |
 | 启动项 | `wmic startup` + 注册表 Run/RunOnce 导出 |
+<img width="796" height="662" alt="image" src="https://github.com/user-attachments/assets/512c0fa9-e0b1-431b-b720-8610514f61c6" />
 
 ### 网络信息 (7 项)
 
@@ -48,6 +49,8 @@ Windows 平台应急响应信息采集工具，面向安全事件发生后的**�
 | Hosts | `ROBOCOPY drivers\etc` |
 | 防火墙 | `netsh advfirewall show` + 规则详细导出 |
 
+<img width="800" height="637" alt="image" src="https://github.com/user-attachments/assets/2f67c8f4-9594-4ce3-898a-096a5a1a436f" />
+
 ### 痕迹取证 (8 项)
 
 | 采集项 | 执行命令 |
@@ -60,6 +63,8 @@ Windows 平台应急响应信息采集工具，面向安全事件发生后的**�
 | USB 使用信息 | `reg export` USB + USBSTOR + Portable Devices |
 | 浏览器数据 | 拷贝 Chrome/Edge History / Login Data / Cookies |
 | 其他文件 | `net use` / `net user` / DNS 缓存 / 3 天内修改文件 |
+
+<img width="801" height="633" alt="image" src="https://github.com/user-attachments/assets/b369cd55-6579-4506-a3f7-cc8cd2ca252e" />
 
 ## 使用方式
 
