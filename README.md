@@ -1,11 +1,11 @@
 # WinTriage - 应急响应信息采集工具 v2.0
 
-Windows 平台应急响应信息采集工具，面向安全事件发生后的**初步取证**和**现场勘查**。基于 .NET 8 + WinForms 开发，通过调用系统命令行工具批量导出安全相关数据。
+Windows 平台应急响应信息采集工具，面向安全事件发生后的**初步取证**和**现场勘查**。基于 .NET 6 + WinForms 开发，兼容 Windows 7 SP1 至 Windows 11（32/64 位），通过调用系统命令行工具批量导出安全相关数据。
 
 ```
 原始程序: GetInfo v1.2.1 By ra66it
 重构版本: v2.0
-目标框架: .NET 8 (net8.0-windows, WinForms)
+目标框架: .NET 6 (net6.0-windows, WinForms)
 许可协议: Copyright © 2021
 ```
 
@@ -67,11 +67,23 @@ Windows 平台应急响应信息采集工具，面向安全事件发生后的**�
 # 编译（开发调试）
 dotnet build WinTriage.sln -c Release
 
-# 发布为免安装单文件 exe（自包含 .NET 运行时，目标机器无需安装 .NET）
+# 发布为免安装单文件 exe（自包含 .NET 6 运行时，目标机无需安装 .NET）
+# 推荐 win-x86：同一文件可运行于 32/64 位 Windows 7 SP1 ~ Windows 11
+dotnet publish WinTriage.csproj -c Release -r win-x86
+
+# 仅需 64 位系统时使用 win-x64
 dotnet publish WinTriage.csproj -c Release -r win-x64
 ```
 
-发布结果：`publish\win-x64\WinTriage.exe`（约 69 MB），可直接拷贝到任意 64 位 Windows 10/11 机器运行，无需安装 .NET Framework 或 .NET 运行时。如需 32 位版本，将 `win-x64` 换成 `win-x86` 重新发布。
+发布结果：`publish\win-x86\WinTriage.exe`（约 62 MB）或 `publish\win-x64\WinTriage.exe`（约 66 MB），单个文件即可运行，无需安装 .NET Framework 或 .NET 运行时。
+
+兼容性说明：
+
+- **Windows 10 / 11**：开箱即用，无需任何前置组件。
+- **Windows 7 / 8.1**：需 SP1 并打全系统补丁（含 KB2533623，缺失会导致运行时无法加载）；.NET 6 自包含包已内含 CRT（`ucrtbase.dll` / `vcruntime140_cor3.dll`），一般无需额外安装 VC++ 运行库。
+- 推荐 `win-x86` 产物：可同时覆盖 32 位和 64 位系统（64 位系统通过 WOW64 运行）。
+
+> .NET 6 已停止官方支持（EOL），这是兼容 Windows 7 的代价——.NET 7 及之后的版本已不支持 Win7。若部署环境全部为 Windows 10/11，建议改回 `net8.0-windows` 以获得安全更新。
 
 > 单文件 exe 首次运行时会解压到 `%TEMP%\.net`，若目标机器该目录不可写，可设置环境变量 `DOTNET_BUNDLE_EXTRACT_BASE_DIR` 指定解压目录。
 
