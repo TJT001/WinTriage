@@ -15,6 +15,9 @@
     <!-- 兼容 Windows 7 必须锁定 net6.0（.NET 7+ 已不支持 Win7）；该框架已 EOL，此警告为预期 -->
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
 
+    <!-- 仅保留中文界面资源，去掉其余 20 多种语言的框架资源卫星程序集 -->
+    <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
+
     <Version>1.0.0</Version>
     <AssemblyTitle>WinTriage</AssemblyTitle>
     <Product>WinTriage</Product>
@@ -37,5 +40,17 @@
     <DebugType>none</DebugType>
     <PublishDir>publish\$(RuntimeIdentifier)\</PublishDir>
   </PropertyGroup>
+
+  <!-- 官方裁剪不支持 WinForms；这里移除 WinForms 应用不会加载的 WPF/设计器/调试程序集 -->
+  <PropertyGroup>
+    <_UnusedDesktopAssemblyPattern>^(PresentationCore|PresentationFramework.*|PresentationNative_cor3|PresentationUI|WindowsBase|ReachFramework|System\.Xaml|System\.Printing|System\.Windows\.Controls\.Ribbon|System\.Windows\.Presentation|UIAutomationClient.*|UIAutomationProvider|UIAutomationTypes|wpfgfx_cor3|D3DCompiler_47_cor3|Microsoft\.DiaSymReader\.Native\..*|System\.Design|System\.Drawing\.Design|System\.Windows\.Forms\.Design.*)$</_UnusedDesktopAssemblyPattern>
+  </PropertyGroup>
+  <Target Name="RemoveUnusedDesktopAssemblies" AfterTargets="ComputeResolvedFilesToPublishList" Condition="'$(RuntimeIdentifier)' != ''">
+    <ItemGroup>
+      <_UnusedDesktopAssembly Include="@(ResolvedFileToPublish)"
+          Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(Filename)', '$(_UnusedDesktopAssemblyPattern)'))" />
+      <ResolvedFileToPublish Remove="@(_UnusedDesktopAssembly)" />
+    </ItemGroup>
+  </Target>
 
 </Project>

@@ -75,7 +75,7 @@ dotnet publish WinTriage.csproj -c Release -r win-x86
 dotnet publish WinTriage.csproj -c Release -r win-x64
 ```
 
-发布结果：`publish\win-x86\WinTriage.exe`（约 62 MB）或 `publish\win-x64\WinTriage.exe`（约 66 MB），单个文件即可运行，无需安装 .NET Framework 或 .NET 运行时。
+发布结果：`publish\win-x86\WinTriage.exe`（约 38 MB）或 `publish\win-x64\WinTriage.exe`（约 40 MB），单个文件即可运行，无需安装 .NET Framework 或 .NET 运行时。
 
 兼容性说明：
 
@@ -84,6 +84,15 @@ dotnet publish WinTriage.csproj -c Release -r win-x64
 - 推荐 `win-x86` 产物：可同时覆盖 32 位和 64 位系统（64 位系统通过 WOW64 运行）。
 
 > .NET 6 已停止官方支持（EOL），这是兼容 Windows 7 的代价——.NET 7 及之后的版本已不支持 Win7。若部署环境全部为 Windows 10/11，建议改回 `net8.0-windows` 以获得安全更新。
+
+体积说明：
+
+- 官方裁剪（`PublishTrimmed`）明确不支持 WinForms。本项目在发布时剔除运行期不会加载的 WPF/设计器/调试程序集，并将框架资源限定为 `zh-Hans`，自包含单文件从 62 MB 降至 38 MB。
+- 若目标机允许先安装 .NET 6 Desktop Runtime（一次安装，约 55 MB），可发布约 **165 KB** 的框架依赖版：
+
+```bash
+dotnet publish WinTriage.csproj -c Release -r win-x86 --self-contained false -p:EnableCompressionInSingleFile=false
+```
 
 > 单文件 exe 首次运行时会解压到 `%TEMP%\.net`，若目标机器该目录不可写，可设置环境变量 `DOTNET_BUNDLE_EXTRACT_BASE_DIR` 指定解压目录。
 
