@@ -1,11 +1,11 @@
 # WinTriage - 应急响应信息采集工具 v2.0
 
-Windows 平台应急响应信息采集工具，面向安全事件发生后的**初步取证**和**现场勘查**。基于 .NET Framework 4.5 + WinForms 开发，通过调用系统命令行工具批量导出安全相关数据。
+Windows 平台应急响应信息采集工具，面向安全事件发生后的**初步取证**和**现场勘查**。基于 .NET 8 + WinForms 开发，通过调用系统命令行工具批量导出安全相关数据。
 
 ```
 原始程序: GetInfo v1.2.1 By ra66it
 重构版本: v2.0
-目标框架: .NET Framework 4.5 (WinForms)
+目标框架: .NET 8 (net8.0-windows, WinForms)
 许可协议: Copyright © 2021
 ```
 
@@ -64,11 +64,16 @@ Windows 平台应急响应信息采集工具，面向安全事件发生后的**�
 ## 使用方式
 
 ```bash
-# 编译
-msbuild WinTriage.csproj /t:Build /p:Configuration=Release
+# 编译（开发调试）
+dotnet build WinTriage.sln -c Release
 
-# 或直接在 Visual Studio 中打开 WinTriage.sln 编译运行
+# 发布为免安装单文件 exe（自包含 .NET 运行时，目标机器无需安装 .NET）
+dotnet publish WinTriage.csproj -c Release -r win-x64
 ```
+
+发布结果：`publish\win-x64\WinTriage.exe`（约 69 MB），可直接拷贝到任意 64 位 Windows 10/11 机器运行，无需安装 .NET Framework 或 .NET 运行时。如需 32 位版本，将 `win-x64` 换成 `win-x86` 重新发布。
+
+> 单文件 exe 首次运行时会解压到 `%TEMP%\.net`，若目标机器该目录不可写，可设置环境变量 `DOTNET_BUNDLE_EXTRACT_BASE_DIR` 指定解压目录。
 
 1. 启动后**勾选**要采集的项（可按标签页"全选"）
 2. 可选修改**输出目录**（默认 `.\Output\<本机IP>\`）
